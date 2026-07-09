@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HashLab — Sign in</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============================= AUTH VIEW ============================= -->
+<div id="authView" class="view">
+  <div class="auth-wrap">
+    <div class="card auth-card">
+
+      <div class="auth-head">
+        <div class="logo">#</div>
+        <div class="title-box">
+          <h1 id="authTitle">HashLab</h1>
+          <p id="authSubtitle" class="subtitle">Sign in to continue</p>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-mode="signin" id="tabSignin">Sign In</button>
+        <button class="tab" data-mode="signup" id="tabSignup">Create Account</button>
+      </div>
+
+      <form id="authForm" autocomplete="off">
+        <label class="field-label" for="usernameInput">Username</label>
+        <div class="pill-input">
+          <input id="usernameInput" type="text" placeholder="e.g. ada" autocomplete="off" />
+        </div>
+
+        <label class="field-label" for="passwordInput">Password</label>
+        <div class="pill-input has-eye">
+          <input id="passwordInput" type="password" placeholder="••••••••" autocomplete="new-password" />
+          <button type="button" class="eye-btn" id="eyeToggle1" aria-label="Show password">◉</button>
+        </div>
+
+        <div id="confirmGroup">
+          <label class="field-label" for="confirmInput">Confirm Password</label>
+          <div class="pill-input has-eye">
+            <input id="confirmInput" type="password" placeholder="••••••••" autocomplete="new-password" />
+            <button type="button" class="eye-btn" id="eyeToggle2" aria-label="Show password">◉</button>
+          </div>
+        </div>
+
+        <div class="meta-card">
+          <div class="meta-head">
+            <span class="live-dot"></span>
+            <span class="meta-label">HASHING WITH</span>
+          </div>
+          <div id="metaAlgo" class="meta-algo">SHA-256 · 256-bit output</div>
+          <div id="metaSalt" class="meta-salt">Salt: —</div>
+          <div class="meta-method">Method: password salted, hashed, and verified by comparing digests — the raw text is never sent or stored.</div>
+        </div>
+
+        <div class="status-row">
+          <span id="matchDot" class="match-dot neutral"></span>
+          <span id="statusText" class="status-text">Enter a password and confirm it</span>
+        </div>
+
+        <button type="submit" class="btn-primary" id="submitBtn">Log In</button>
+        <div id="authError" class="auth-error" hidden></div>
+      </form>
+
+      <div class="toggle-row">
+        <div class="toggle-text">
+          <div class="toggle-title">Show working view</div>
+          <div class="toggle-sub">Reveals the full hashing pipeline behind this login</div>
+        </div>
+        <button class="toggle-switch" id="workingToggle" role="switch" aria-checked="false">
+          <span class="knob"></span>
+        </button>
+      </div>
+
+      <div class="stored-users">
+        <div class="stored-users-head">
+          <span>STORED USERS</span>
+          <span id="userCount" class="user-count">0</span>
+        </div>
+        <div id="userChips" class="user-chips">
+          <span class="empty-note">No accounts yet — create one above.</span>
+        </div>
+      </div>
+
+    </div>
+    <p class="footnote">Client-side demo · passwords hashed with SubtleCrypto/MD5 in your browser · nothing leaves this page</p>
+  </div>
+</div>
+
+<!-- =========================== WORKSPACE VIEW =========================== -->
+<div id="workspaceView" class="view" hidden>
+  <header class="ws-header">
+    <div class="ws-header-left">
+      <div class="logo">#</div>
+      <h1>HashLab</h1>
+    </div>
+    <div class="ws-header-right">
+      <span id="sessionBadge" class="session-badge" hidden>Signed in as <b id="sessionUser"></b></span>
+      <button class="btn-ghost" id="backBtn">← Back to login</button>
+    </div>
+  </header>
+
+  <div class="ws-body">
+
+    <!-- sidebar -->
+    <aside class="card sidebar-card">
+      <div class="sidebar-label">ALGORITHM</div>
+      <div id="algoList" class="algo-list"></div>
+    </aside>
+
+    <!-- main form -->
+    <main class="ws-main">
+      <div class="card form-card">
+
+        <div class="hashing-with-row">
+          <span>Hashing with</span>
+          <span id="algoNameLabel" class="algo-name">SHA-256</span>
+        </div>
+
+        <label class="field-label" for="wsPassword">Password</label>
+        <div class="pill-input has-eye">
+          <input id="wsPassword" type="password" placeholder="Type a password…" autocomplete="off" />
+          <button type="button" class="eye-btn" id="wsEye1" aria-label="Show password">◉</button>
+        </div>
+
+        <div class="strength-row">
+          <div class="orbit-wrap">
+            <svg id="orbitSvg" viewBox="0 0 84 84" class="orbit-svg">
+              <circle cx="42" cy="42" r="38" class="orbit-track"/>
+              <circle id="orbitCore" cx="42" cy="42" r="14" class="orbit-core"/>
+              <g id="orbitParticles"></g>
+            </svg>
+          </div>
+          <div class="strength-info">
+            <div id="strengthLabel" class="strength-label">Start typing…</div>
+            <div class="chip-row">
+              <span class="chip" data-chip="length">8+ chars</span>
+              <span class="chip" data-chip="upper">A-Z</span>
+              <span class="chip" data-chip="lower">a-z</span>
+              <span class="chip" data-chip="digit">0-9</span>
+              <span class="chip" data-chip="symbol">symbol</span>
+            </div>
+          </div>
+        </div>
+
+        <label class="field-label" for="wsConfirm">Confirm Password</label>
+        <div class="pill-input has-eye">
+          <input id="wsConfirm" type="password" placeholder="Type it again…" autocomplete="off" />
+          <button type="button" class="eye-btn" id="wsEye2" aria-label="Show password">◉</button>
+        </div>
+
+        <div class="status-row">
+          <span id="wsMatchDot" class="match-dot neutral"></span>
+          <span id="wsMatchText" class="status-text">Type a password and confirm it</span>
+        </div>
+
+        <div class="salt-row">
+          <div>
+            <div class="field-label" style="margin:0">Salt</div>
+            <div id="saltLabel" class="salt-label">No salt applied</div>
+          </div>
+          <button class="btn-secondary" id="saltBtn">Add salt</button>
+        </div>
+
+        <div class="digest-card">
+          <div class="digest-head">
+            <span class="live-dot"></span>
+            <span class="meta-label">LIVE DIGEST</span>
+            <span id="digestMeta" class="digest-meta"></span>
+          </div>
+          <div class="digest-row">
+            <input id="digestOut" type="text" value="—" readonly />
+            <button class="btn-copy" id="copyBtn">Copy</button>
+          </div>
+        </div>
+
+        <button class="btn-primary btn-inline" id="workingBtn">See how this works →</button>
+      </div>
+    </main>
+
+    <!-- info / hash bot panel -->
+    <aside class="card bot-card">
+      <div class="bot-head">
+        <div class="bot-avatar">◆</div>
+        <div>
+          <div class="bot-name">Hash Bot</div>
+          <div class="bot-sub">explains what's on screen</div>
+        </div>
+      </div>
+      <div id="botMessages" class="bot-messages"></div>
+      <div id="botChips" class="bot-chips"></div>
+    </aside>
+
+  </div>
+</div>
+
+<!-- ========================= WORKING PANEL (modal) ========================= -->
+<div id="workingOverlay" class="overlay" hidden>
+  <div class="working-panel">
+    <div class="working-head">
+      <h2>See how this works</h2>
+      <button class="btn-close" id="closeWorking">✕</button>
+    </div>
+    <div id="workingSteps" class="working-steps"></div>
+  </div>
+</div>
+
+<script src="md5.js"></script>
+<script src="core.js"></script>
+<script src="knowledge.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
